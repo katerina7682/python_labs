@@ -4,118 +4,7 @@
   <em>Словарь с фиксированными ключами · валидация · JSON-сериализация</em>
 </p>
 
-<p align="center">
-  <img alt="Python" src="https://img.shields.io/badge/python-3.9%2B-blue">
-  <img alt="JSON" src="https://img.shields.io/badge/serialization-JSON-green">
-  <img alt="Policy" src="https://img.shields.io/badge/policy-strict-red">
-  <img alt="Status" src="https://img.shields.io/badge/status-done-brightgreen">
-</p>
-
-<hr>
-
-<h2>📖 О чём эта работа</h2>
-
-<p>
-  В этой лабораторной <b>модель данных описывается без классов</b> — как обычный
-  <code>dict</code> с фиксированным набором ключей. Запись проходит через:
-</p>
-
-<ol>
-  <li><b>конструктор</b> — <code>make_student</code> собирает и валидирует поля;</li>
-  <li><b>валидатор</b> — <code>validate_student</code> проверяет готовый словарь;</li>
-  <li><b>сериализацию</b> — экспорт/импорт в JSON;</li>
-  <li><b>политику обработки ошибок</b> — <b>strict</b>: первая битая запись роняет чтение с понятным сообщением.</li>
-</ol>
-
-<blockquote>
-  <b>Связь с другими ЛР:</b> инициалы для красивого вывода — из ЛР1,
-  работа с файлами и сериализация — из ЛР5.
-  Во втором семестре эта же запись станет классом.
-</blockquote>
-
-<hr>
-
-<h2>🗂 Структура репозитория</h2>
-
-<pre>
-python_labs/
-├─ README.md
-├─ src/
-│  ├─ lib/
-│  └─ lab08/
-│     ├─ __init__.py
-│     ├─ models.py        ← запись + 6 функций
-│     ├─ serialize.py     ← 2 функции JSON
-│     └─ README.md        ← этот отчёт
-├─ data/
-│  └─ lab08/
-│     ├─ students_input.json
-│     ├─ students_bad.json
-│     └─ students_output.json
-├─ images/
-│  └─ lab08/
-└─ demo.py
-</pre>
-
-<hr>
-
-<h2>🧩 Структура записи Student</h2>
-
-<p>
-  Запись — это <code>dict</code>, у которого <b>ровно</b> четыре ключа.
-  Набор зафиксирован константой:
-</p>
-
-<pre><code>STUDENT_FIELDS = ("fio", "birthdate", "group", "gpa")</code></pre>
-
-<table>
-  <thead>
-    <tr>
-      <th align="left">Поле</th>
-      <th align="left">Тип</th>
-      <th align="left">Правило</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td><code>fio</code></td>
-      <td><code>str</code></td>
-      <td>после <code>.strip()</code> непустая строка</td>
-    </tr>
-    <tr>
-      <td><code>birthdate</code></td>
-      <td><code>str</code></td>
-      <td>ровно <code>YYYY-MM-DD</code>, реально существующая дата, не в будущем</td>
-    </tr>
-    <tr>
-      <td><code>group</code></td>
-      <td><code>str</code></td>
-      <td>после <code>.strip()</code> непустая строка</td>
-    </tr>
-    <tr>
-      <td><code>gpa</code></td>
-      <td><code>float</code></td>
-      <td>
-        <code>0 &le; gpa &le; 5</code>;
-        <code>int</code> приводится к <code>float</code>;
-        <code>bool</code> запрещён
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<p>Пример записи:</p>
-
-<pre><code>{
-  "fio": "Иванов Иван Иванович",
-  "birthdate": "2007-05-14",
-  "group": "БИВТ-26-6-1",
-  "gpa": 4.3
-}</code></pre>
-
-<hr>
-
-<h2>🧠 API модуля <code>models.py</code></h2>
+<h2><code>models.py</code></h2>
 
 <p>Ровно шесть функций из задания A.</p>
 
@@ -156,7 +45,7 @@ python_labs/
 
 <hr>
 
-<h2>💾 API модуля <code>serialize.py</code></h2>
+<h2><code>serialize.py</code></h2>
 
 <p>Ровно две функции из задания B.</p>
 
@@ -181,24 +70,13 @@ python_labs/
 
 <hr>
 
-<h2>🚨 Политика обработки битых записей — <code>strict</code></h2>
-
-<p align="center">
-  <img alt="Policy strict" src="https://img.shields.io/badge/policy-STRICT-critical?style=for-the-badge">
-</p>
+<h2>Политика обработки битых записей — <code>strict</code></h2>
 
 <p>
   При чтении JSON первая же невалидная запись приводит к
   <code>ValueError</code> с указанием <b>номера записи</b> (с нуля) и
   <b>причины</b>.
 </p>
-
-<p><b>Почему не skip:</b></p>
-<ul>
-  <li>программа не должна молча работать с неполным набором студентов;</li>
-  <li>ошибка, обнаруженная позже в неожиданном месте, дороже, чем явное падение сразу;</li>
-  <li>сообщение об ошибке содержит всё, чтобы починить исходные данные.</li>
-</ul>
 
 <p>Пример:</p>
 
@@ -218,7 +96,7 @@ ValueError: record #1: birthdate: '2003-02-30' is not a real date
 
 <hr>
 
-<h2>▶️ Примеры запуска</h2>
+<h2> Примеры запуска</h2>
 
 <details open>
   <summary><b>1. Создание записи и красивый вывод</b></summary>
@@ -400,40 +278,15 @@ students_from_json("data/lab08/students_bad.json")</code></pre>
 </p>
 
 <hr>
+<h2> Скриншоты</h2>
 
-<h2>✅ Чек-лист по заданию</h2>
+![img1](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img1.png "img1")
+Корректные записи туда-обратно;</li>
 
-<table>
-  <thead>
-    <tr>
-      <th align="left">Требование</th>
-      <th align="left">Где</th>
-      <th align="center">Готово</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr><td><code>STUDENT_FIELDS</code></td><td><code>models.py</code></td><td align="center">✅</td></tr>
-    <tr><td>6 функций модели</td><td><code>models.py</code></td><td align="center">✅</td></tr>
-    <tr><td>валидация ключей</td><td><code>validate_student</code>, <code>student_from_dict</code></td><td align="center">✅</td></tr>
-    <tr><td>валидация даты (существование, не будущее)</td><td><code>make_student</code>, <code>validate_student</code></td><td align="center">✅</td></tr>
-    <tr><td>валидация <code>gpa</code> (<code>0..5</code>, не <code>bool</code>)</td><td><code>make_student</code>, <code>validate_student</code></td><td align="center">✅</td></tr>
-    <tr><td>2 функции сериализации</td><td><code>serialize.py</code></td><td align="center">✅</td></tr>
-    <tr><td>политика битых записей описана</td><td>этот раздел</td><td align="center">✅</td></tr>
-    <tr><td>примеры JSON (input / bad / output)</td><td><code>data/lab08/</code></td><td align="center">✅</td></tr>
-  </tbody>
-</table>
-
-<hr>
-
-<h2>🖼 Скриншоты</h2>
-
-<p>Скриншоты работы лежат в <code>images/lab08/</code>:</p>
-
-<ol>
-  <li><code>roundtrip.png</code> — корректные записи туда-обратно;</li>
-  <li><code>bad_date.png</code> — запись с датой <code>2003-02-30</code>;</li>
-  <li><code>bad_gpa.png</code> — запись с <code>gpa = 7</code>.</li>
-</ol>
+![img2](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img2.png "img2")  
+запись с датой <code>2003-02-30</code>
+![img2](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img2.png "img2")  
+запись с <code>gpa = 7</code>
 
 <hr>
 
