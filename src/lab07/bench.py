@@ -150,7 +150,6 @@ def main():
     random.seed(42)
 
     rows = []
-
     for n in (1_000, 10_000, 100_000):
         rows.extend(bench_sorts(n))
 

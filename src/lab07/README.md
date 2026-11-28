@@ -1,6 +1,10 @@
 
 # ЛР7 — Поиск, сортировка и измерение времени
 
+## src/lab07/check.py
+
+![img1](https://github.com/katerina7682/python_labs/blob/main/images/lab07/img1.png "img1")
+
 ## Бенчмарк
 
 Таблица из `data/lab07/bench.csv` / вывода `python -m src.lab07.bench`:
