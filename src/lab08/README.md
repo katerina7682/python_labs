@@ -206,7 +206,7 @@ students_from_json("data/lab08/students_bad.json")</code></pre>
 
 <hr>
 
-<h2>📄 Примеры JSON</h2>
+<h2> Примеры JSON</h2>
 
 <h3>До — <code>data/lab08/students_input.json</code></h3>
 
@@ -278,14 +278,14 @@ students_from_json("data/lab08/students_bad.json")</code></pre>
 </p>
 
 <hr>
-<h2> Скриншоты</h2>
+<h2> Скриншоты</h2>  
 
-![img1](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img1.png "img1")
-Корректные записи туда-обратно;</li>
+![img1](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img1.png "img1")    
+Корректные записи туда-обратно
 
-![img2](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img2.png "img2")  
+![img2](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img2.png "img2")    
 запись с датой <code>2003-02-30</code>
-![img2](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img2.png "img2")  
+![img3](https://github.com/katerina7682/python_labs/blob/main/images/lab08/img2.png "img2")    
 запись с <code>gpa = 7</code>
 
 <hr>
