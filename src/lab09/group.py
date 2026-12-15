@@ -15,6 +15,7 @@ from src.lab08.models import (
 
 HEADER = list(STUDENT_FIELDS)
 
+
 # ---------------------------------------------------------------------------
 # Служебные функции хранилища
 # ---------------------------------------------------------------------------
@@ -63,3 +64,71 @@ def save_students(path, students):
         writer.writeheader()
         for s in students:
             writer.writerow({k: s[k] for k in HEADER})
+
+
+# ---------------------------------------------------------------------------
+# CRUD
+# ---------------------------------------------------------------------------
+
+def _check_valid(student):
+    try:
+        ok = validate_student(student)
+    except Exception:
+        ok = False
+    if not ok:
+        raise ValueError(f"Некорректная запись студента: {student}")
+
+
+def add_student(path, student):
+    """Добавить студента в конец CSV (с валидацией)."""
+    _check_valid(student)
+    students = load_students(path)
+    students.append(student)
+    save_students(path, students)
+
+
+def list_students(path, sort_by=None):
+    """Все студенты. sort_by ∈ {None, 'fio', 'gpa'}."""
+    students = load_students(path)
+    if sort_by is None:
+        return students
+    if sort_by not in ("fio", "gpa"):
+        raise ValueError(f"Неизвестное поле сортировки: {sort_by!r}")
+    return sorted(students, key=lambda s: s[sort_by])
+
+
+def find_students(path, substr):
+    """Поиск по подстроке в ФИО без учёта регистра."""
+    needle = substr.lower()
+    return [s for s in load_students(path) if needle in s["fio"].lower()]
+
+
+def remove_student(path, fio):
+    """Удалить все записи с указанным ФИО. Вернуть количество удалённых."""
+    students = load_students(path)
+    remaining = [s for s in students if s["fio"] != fio]
+    removed = len(students) - len(remaining)
+    if removed:
+        save_students(path, remaining)
+    return removed
+
+
+def update_student(path, fio, **fields):
+    """Обновить поля первой записи с данным ФИО.
+
+    Неизвестный ключ — KeyError. Результат валидируется.
+    True — если запись найдена и обновлена, иначе False.
+    """
+    for key in fields:
+        if key not in HEADER:
+            raise KeyError(f"Неизвестное поле: {key!r}")
+
+    students = load_students(path)
+    for s in students:
+        if s["fio"] == fio:
+            updated = {**s, **fields}
+            _check_valid(updated)
+            s.update(fields)
+            save_students(path, students)
+            return True
+    return False
